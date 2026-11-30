@@ -1,0 +1,215 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.25in,top=1.04in,bottom=1.07in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Global dynamics of the second-order binary Kaprekar map},
+  pdfauthor={Eric Cui},
+  pdfsubject={A proof of a conjecture on binary digit rearrangements},
+  pdfkeywords={Kaprekar map, Hamming weight, binary digits, iteration, Lean}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cD}{\mathcal D}
+\title[The second-order binary Kaprekar map]{Global dynamics of the\\second-order binary Kaprekar map}
+\author[Eric Cui]{\NoCaseChange{Eric Cui}}
+% Display the affiliation between the author line and the abstract in amsart.
+\dedicatory{\normalfont\small University of California, Berkeley}
+\date{November 29, 2026}
+\keywords{Kaprekar map, binary digit rearrangements, Hamming weight, periodic orbits}
+\begin{document}
+
+\begin{abstract}
+Fix a word of at least six binary digits containing both symbols. Repeatedly
+subtract its second-smallest distinct rearrangement from its second-largest,
+retaining leading zeros. For each even width we prove that one fixed point attracts every
+mixed word. For each odd width the attractor is a single cycle of length two. The periodic values agree with those in Conjecture~8 of Takahashi
+et al. The proof reduces the iteration to the number of occurrences of the
+less frequent digit and gives an explicit transition rule for that count.
+\end{abstract}
+\maketitle
+
+\section{The map and its orbits}
+
+For an integer \(N\ge 6\), identify a binary word of width \(N\) with its
+value in \(\{0,\ldots,2^N-1\}\), padding on the left with zeros. The mixed
+words, those containing both digits, form the set
+\[
+  \cD_N=\{1,\ldots,2^N-2\}.
+\]
+For \(x\in\cD_N\), sort all \emph{distinct} rearrangements of its \(N\)
+digits by numerical value. Define \(K_N(x)\) to be the second-largest value
+minus the second-smallest. The next step again uses exactly \(N\) digits.
+The constant words have only one rearrangement and hence have no second
+rank. If \(x\) has \(p\) ones, it has \(\binom{N}{p}\ge N\) rearrangements.
+They all belong to \(\cD_N\), so the two selected ranks are distinct and their
+positive difference also belongs to \(\cD_N\).
+
+Takahashi et al.\ introduced this binary map as \(K_{2,2}\) and conjectured
+its eventual behavior, giving computations for widths six through nine
+\cite[Definition~7, Conjecture~8, and Table~1]{Takahashi}. Katayama
+identified the even-width fixed point and gave its numerical value
+\cite[Theorem~6.2 and Remark~7.4]{Katayama}. The following result proves the
+conjecture on the full mixed-word domain.
+
+\begin{theorem}\label{thm:main}
+Let \(m\ge3\) be an integer.
+\begin{enumerate}
+\item If \(N=2m\), every orbit of \(K_N\) reaches the fixed point
+\[
+ E_m=2^{2m}-3\cdot 2^m+1.
+\]
+\item If \(N=2m+1\), every orbit of \(K_N\) reaches the two-cycle
+\(A_m\mapsto B_m\mapsto A_m\), where
+\[
+ A_m=2^{2m+1}-27\cdot2^{m-2}+1,\qquad
+ B_m=2^{2m+1}-18\cdot2^{m-2}+1.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{example}\label{ex:seven}
+At width seven the word \(1000000_2\) has a single one. Its second-largest
+rearrangement has value \(32\), its second-smallest has value \(2\), and
+the difference is \(30=0011110_2\). Continuing in decimal gives
+\(64\mapsto30\mapsto93\mapsto75\mapsto93\).
+\end{example}
+
+\clearpage
+\section{Reduction to a digit count}
+
+For any nonnegative integer \(y\), let \(\wt(y)\) denote the number of ones
+in its binary expansion. Leading zeros leave this weight unchanged. For
+a mixed word \(x\) of width \(N\), write \(p=\wt(x)\) and \(q=N-p\), and set
+\[
+ a=\min(p,q),\qquad b=\max(p,q).
+\]
+Interchanging the roles of zero and one preserves the output value.
+
+\begin{lemma}\label{lem:ranks}
+For a mixed word with digit counts \(a\le b\), the output is
+\begin{equation}\label{eq:value}
+ K_N(x)=D(a,b):=2^{a+b}+1-3\bigl(2^{a-1}+2^{b-1}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Among words with \(p\) ones, the smallest has ones in positions
+\(0,\ldots,p-1\), with position zero the least significant. Every other
+word has a one in position \(p\) or above. The least possible value among
+these words is attained by placing that one in position \(p\) and the
+remaining \(p-1\) ones in the lowest available positions. The second-smallest
+value is therefore
+\[
+ L(p)=2^p+(2^{p-1}-1)=3\cdot2^{p-1}-1.
+\]
+The map \(y\mapsto 2^N-1-y\) complements each bit. It reverses the
+order and takes words with \(q\) ones bijectively to words with \(p\) ones.
+The second-largest word with \(p\) ones thus has value \(2^N-1-L(q)\).
+Subtracting \(L(p)\) gives \eqref{eq:value}.
+\end{proof}
+
+Call \(s_N(x)=\min(\wt(x),N-\wt(x))\) the \emph{minority count} of \(x\).
+Since \(N\) is fixed, the single
+integer \(a=s_N(x)\) determines \(b=N-a\), and hence the next word. We now
+determine how \(a\) changes.
+
+\begin{lemma}\label{lem:counts}
+For the digit counts \(a\le b\) of \(x\in\cD_N\), the next minority count
+satisfies
+\begin{equation}\label{eq:transition}
+ s_N(K_N(x))=
+ \begin{cases}
+ 3,   & a=1,\\
+ a+1, & a\ge2,\ b\ge a+2,\\
+ a,   & b=a,\\
+ a-1, & b=a+1 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The bitwise complement of the output has value
+\begin{equation}\label{eq:complement}
+ C=2^N-1-D(a,b)=3\cdot2^{a-1}+3\cdot2^{b-1}-2.
+\end{equation}
+For \(k\ge1\), the integer \(2^k-2\) has \(k-1\) ones. Consequently
+\[
+ \wt(3\cdot2^k-2)=\wt\bigl(2^{k+1}+(2^k-2)\bigr)=k,
+\]
+since the indicated summands have disjoint binary supports.
+
+If \(a=1\), then \(b\ge5\) and \(C=3\cdot2^{b-1}+1\) has three ones.
+If \(a\ge2\) and \(b\ge a+2\), the low block \(3\cdot2^{a-1}-2\)
+is less than \(2^{b-1}\). Its \(a-1\) ones and the two ones of the high
+block \(3\cdot2^{b-1}\) give \(a+1\) in total. If \(b=a\), then
+\(C=3\cdot2^a-2\), of weight \(a\). Finally, if \(b=a+1\), then
+\(C=2^{a+2}+(2^{a-1}-2)\), of weight \(1+(a-2)=a-1\).
+
+In all four cases the computed weight is at most \(N/2\). In the first
+case this uses \(N\ge6\), and in the second it uses \(b\ge a+2\).
+The ones of \(C\) are the zeros of the output, so their number is exactly
+the new minority count.
+\end{proof}
+
+\clearpage
+\section{The periodic orbits}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put \(m=\lfloor N/2\rfloor\). As long as \(s_N(x)<m\), we have
+\(b\ge a+2\). By \eqref{eq:transition}, a count of one jumps to three,
+and every other count below \(m\) increases by one. Since the count is
+an integer bounded above by \(m\), every orbit reaches a word of
+minority count \(m\).
+
+At width \(2m\), such a word has counts \((m,m)\). Its image is
+\(D(m,m)=E_m\) by \eqref{eq:value}. Equation~\eqref{eq:transition}
+gives \(s_N(E_m)=m\), so a second application gives \(E_m\) again.
+
+At width \(2m+1\), the pair \((m,m+1)\) gives the output
+\(D(m,m+1)=B_m\), whose minority count is \(m-1\).
+The counts of \(B_m\) are thus \((m-1,m+2)\). Substituting the two
+pairs into \eqref{eq:value} gives
+\begin{align*}
+ D(m,m+1)   &= 2^N+1-3(2^{m-1}+2^m)
+              = 2^N+1-18\cdot2^{m-2},\\
+ D(m-1,m+2) &= 2^N+1-3(2^{m-2}+2^{m+1})
+              = 2^N+1-27\cdot2^{m-2}.
+\end{align*}
+In particular, \(K_N(B_m)=A_m\). Here \(m-1\ge2\), so the second case of
+\eqref{eq:transition} gives \(s_N(A_m)=m\) and hence \(K_N(A_m)=B_m\).
+The difference \(B_m-A_m=9\cdot2^{m-2}>0\) proves that the period is
+exactly two.
+\end{proof}
+
+\section*{Formal verification}
+The accompanying Lean~4.19.0 proof uses only the standard library. Its
+declarations lie in the namespace \texttt{BinarySecondKaprekar}.
+The lemma \texttt{kaprekar\_spec} verifies the ranks in the definition of the
+map, and \texttt{iter\_preserves\_domain} verifies that each iterate is mixed.
+The even- and odd-width conclusions are formalized as
+\texttt{conjecture8\_even} and \texttt{conjecture8\_odd}, respectively.
+The complete file can be checked with the command
+\begin{center}
+\texttt{lean KaprekarConjecture8.lean}
+\end{center}
+
+\paragraph*{Acknowledgment.}
+OpenAI's ChatGPT assisted in deriving the proof, writing the Lean
+formalization, and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Katayama}
+Shin-ichi Katayama,
+\href{https://www-math.st.tokushima-u.ac.jp/journal/2025/2025-1.pdf}{On the Kaprekar's constant in the Zeckendorf's representation},
+\emph{J. Math. Tokushima Univ.} \textbf{59} (2025), 1--12.
+\bibitem{Takahashi}
+S. Takahashi, U. Lee, H. Manabe, A. Murakami, D. Minematsu, K. Omori,
+and R. Miyadera,
+\href{https://www.parabola.unsw.edu.au/sites/default/files/2024-02/vol59_no3_4.pdf}{Curious properties of iterative sequences},
+\emph{Parabola} \textbf{59} (2023), no.~3, 1--11.
+\end{thebibliography}
+\end{document}

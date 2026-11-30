@@ -11,3 +11,7 @@ Note: most of the math notes are hand-written as a PDF, so they are in google dr
 | Stat 134: Concepts of Probability | UC Berkeley -- Adam Lucas | [Book] Probability -- Jim Pitman; [Note](https://drive.google.com/file/d/1r_rnaNqhwONMitazhXgaHQ1Q-8MBkT-V/view?usp=drive_link); [Homework Answer](https://drive.google.com/file/d/1s5LloYF05WDbiiXIMZAnIPIAGY9RbSP2/view?usp=drive_link) |
 | IEOR 198: Introduction to Quantitative Finance | UC Berkeley -- Traders at Berkeley | [Note](https://drive.google.com/file/d/1TspirKMnwk8NnvQeMeqllctPMmnGdaWS/view?usp=drive_link) |
 
+
+## Research papers
+
+- [Global dynamics of the second-order binary Kaprekar map](second-order-binary-kaprekar/) — Eric Cui. Manuscript, LaTeX source, and machine-checked Lean proof.
